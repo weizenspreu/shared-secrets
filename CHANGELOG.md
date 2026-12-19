@@ -1,3 +1,9 @@
+# 0.41b4 (2026-12-19)
+
+* update to Bootstrap 5.3.9
+* update Dockerfile to PHP 8.5
+* update README.md to use `pasta` instead of `slirp4netns` with Podman 
+
 # 0.41b3 (2025-12-06)
 
 * fix Dockerfile for PHP 8.4

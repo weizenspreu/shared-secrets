@@ -104,14 +104,14 @@ podman run \
   --env SQLITE_PATH="%{ROOT_DIR}/db/db.sqlite" \
   --init \
   --name "shared-secrets" \
-  --network "slirp4netns:allow_host_loopback=true,cidr=10.0.2.0/24,mtu=1500" \
+  --network "pasta:--map-gw,-a,10.0.2.1,-n,24,-g,10.0.2.2,--mtu,1500" \
   --publish "127.0.0.1:80:80" \
   --volume "/path/to/your/config:/config" \
   --volume "/path/to/your/db:/db" \
   "localhost/shared-secrets:latest"
 ```
 
-**Beware:** In the example provided above the `RSA_PRIVATE_KEYS` environment variable is dynamically generated during each execution. In a production setup you want to manually define the RSA keys and manage [key rollovers](#key-rollover) carefully.
+**Beware:** In the example provided above the `RSA_PRIVATE_KEYS` environment variable is dynamically generated during each execution. In a production setup you want to manually define the RSA keys and manage [key rollovers](#key-rollover) carefully. Also, the container will generate a fresh Diffie-Hellman keypair on first execution, which might take a while.
 
 ### Manual Setup
 
