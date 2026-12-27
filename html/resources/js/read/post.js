@@ -49,14 +49,15 @@ async function decrypt() {
   var result = null;
 
   // check the length of the input
-  if ((0 < document.getElementById("secret").innerHTML.length) &&
+  if ((0 < document.getElementById("secret").textContent.length) &&
       (0 < document.getElementById("password").value.length)) {
-    result = await decrypt_v00(document.getElementById("secret").innerHTML,
+    result = await decrypt_v00(document.getElementById("secret").textContent,
                                document.getElementById("password").value);
   }
 
   if (null != result) {
-    document.getElementById("secret").innerHTML = html_entities(result);
+    // using textContent doesn't require us to encode HTML entities ourselves
+    document.getElementById("secret").textContent = result;
 
     document.getElementById("decrypt").disabled         = true;
     document.getElementById("decrypt-locally").disabled = true;
@@ -124,19 +125,6 @@ async function aesctr_decrypt(message, key, nonce) {
   );
 }
 
-// compare two arrays
-function compare(arraya, arrayb) {
-  var result = (arraya.length == arrayb.length);
-
-  if (result) {
-    for (var i = 0; i < arraya.length; i++) {
-      result = (result && (arraya[i] == arrayb[i]));
-    }
-  }
-
-  return result;
-}
-
 // decrypt a message with a password
 async function decrypt_v00(message, password) {
   var result = null;
@@ -178,11 +166,6 @@ async function decrypt_v00(message, password) {
   } catch (error) {}
 
   return result;
-}
-
-// replace HTML entities
-function html_entities(content) {
-  return content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 // convert a string to an array

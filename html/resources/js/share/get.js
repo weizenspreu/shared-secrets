@@ -101,7 +101,7 @@ function update_counter() {
     var counter    = maxLimit-length-linebreaks;
 
     // set the counter
-    document.getElementById("counter").innerHTML   = counter.toString();
+    document.getElementById("counter").textContent = counter.toString();
     document.getElementById("counter").style.color = document.defaultView.getComputedStyle(document.body, null).color;
 
     // check if the secret is short enough for local encryption
@@ -194,7 +194,7 @@ async function encrypt_v00(message, password) {
             fullMessage.set(macMessage, 0);
             fullMessage.set(mac,        macMessage.length);
 
-            result = btoa(String.fromCharCode.apply(null, fullMessage));
+            result = fullMessage.toBase64();
           }
         }
       }

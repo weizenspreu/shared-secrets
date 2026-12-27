@@ -1,6 +1,8 @@
 # 0.41b5 (2026-12-27)
 
 * improve HMAC verification during v00 decryption
+* replace custom HTML entity encoding with using `textContent` accessor
+* replace custom Base64 encoding of Uint8Array with new `toBase64` function
 * fix `podman run` command in README.md
 
 # 0.41b4 (2026-12-19)
