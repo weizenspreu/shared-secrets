@@ -164,7 +164,7 @@ async function decrypt_v00(message, password) {
           var macKey = await hmac(new TextEncoder("utf-8").encode("mac"), key);
 
           if ((null != encKey) && (null != macKey)) {
-            if (await hmac_verify(macKey, new TextEncoder("utf-8").encode(mac), new TextEncoder("utf-8").encode(macMessage))) {
+            if (await hmac_verify(macKey, mac, macMessage)) {
               var content = await aesctr_decrypt(encMessage, encKey, nonce);
 
               if (null != content) {
@@ -233,7 +233,7 @@ async function hmac_verify(key, hmac, message) {
     },
     false,
     [
-      "sign"
+      "verify"
     ]
   ).then(
     function (key) {
