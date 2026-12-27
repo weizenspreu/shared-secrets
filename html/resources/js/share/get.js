@@ -207,6 +207,7 @@ async function encrypt_v00(message, password) {
 // convert a hex string to an array
 function hex2array(hex) {
   var result = new Uint8Array(Math.ceil(hex.length / 2));
+
   for (var i = 0; i < hex.length; i++) {
     result[i] = parseInt(hex.substr(i*2, 2), 16);
   }

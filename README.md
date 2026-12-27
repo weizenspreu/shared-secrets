@@ -91,11 +91,11 @@ podman run \
   --env IMPRINT_TEXT="Who provides this service?" \
   --env IMPRINT_URL="http://127.0.0.1/" \
   --env JUMBO_SECRETS=false \
-  --env MYSQL_DB=null
-  --env MYSQL_HOST="localhost"
-  --env MYSQL_PASS=null
-  --env MYSQL_PORT=3306
-  --env MYSQL_USER=null
+  --env MYSQL_DB=null \
+  --env MYSQL_HOST="localhost" \
+  --env MYSQL_PASS=null \
+  --env MYSQL_PORT=3306 \
+  --env MYSQL_USER=null \
   --env READ_ONLY=false \
   --env RSA_PRIVATE_KEYS="$(openssl genrsa 4096)" \
   --env SHARE_ONLY=false \

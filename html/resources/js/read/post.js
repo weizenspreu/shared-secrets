@@ -126,10 +126,10 @@ async function aesctr_decrypt(message, key, nonce) {
 
 // compare two arrays
 function compare(arraya, arrayb) {
-  result = (arraya.length == arrayb.length);
+  var result = (arraya.length == arrayb.length);
 
   if (result) {
-    for (i = 0; i < arraya.length; i++) {
+    for (var i = 0; i < arraya.length; i++) {
       result = (result && (arraya[i] == arrayb[i]));
     }
   }
@@ -164,18 +164,11 @@ async function decrypt_v00(message, password) {
           var macKey = await hmac(new TextEncoder("utf-8").encode("mac"), key);
 
           if ((null != encKey) && (null != macKey)) {
-            var checkMac = await hmac(macMessage, macKey);
+            if (await hmac_verify(macKey, new TextEncoder("utf-8").encode(mac), new TextEncoder("utf-8").encode(macMessage))) {
+              var content = await aesctr_decrypt(encMessage, encKey, nonce);
 
-            if (null != checkMac) {
-              // convert to correct type
-              checkMac = new Uint8Array(checkMac);
-
-              if (compare(checkMac, mac)) {
-                var content = await aesctr_decrypt(encMessage, encKey, nonce);
-
-                if (null != content) {
-                  result = new TextDecoder().decode(content);
-                }
+              if (null != content) {
+                result = new TextDecoder().decode(content);
               }
             }
           }
@@ -195,7 +188,8 @@ function html_entities(content) {
 // convert a string to an array
 function string2array(string) {
   var result = new Uint8Array(string.length);
-  for(i = 0; i < string.length; i++) {
+
+  for (var i = 0; i < string.length; i++) {
     result[i] = string.charCodeAt(i);
   }
 
@@ -221,6 +215,33 @@ async function hmac(message, key) {
         key,
         message
       );
+    }
+  ).catch(
+    function (error) {
+      return null;
+    }
+  );
+}
+
+// verify the HMAC of a message over a key with the Web Cryptography API
+async function hmac_verify(key, hmac, message) {
+  return await crypto.subtle.importKey("raw",
+    key,
+    {
+      name   : "HMAC",
+      "hash" : "SHA-256"
+    },
+    false,
+    [
+      "sign"
+    ]
+  ).then(
+    function (key) {
+      return crypto.subtle.verify(
+        "HMAC",
+        key,
+        hmac,
+        message);
     }
   ).catch(
     function (error) {

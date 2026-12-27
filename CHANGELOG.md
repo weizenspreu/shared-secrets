@@ -1,3 +1,8 @@
+# 0.41b5 (2026-12-27)
+
+* improve HMAC verification during v00 decryption
+* fix `podman run` command in README.md
+
 # 0.41b4 (2026-12-19)
 
 * update to Bootstrap 5.3.9

@@ -1,5 +1,5 @@
 <?php
-# Shared-Secrets v0.41b4
+# Shared-Secrets v0.41b5
 #
 # Copyright (c) 2023-2026, WeizenSpreu
 # Copyright (c) 2016-2023, SysEleven GmbH
