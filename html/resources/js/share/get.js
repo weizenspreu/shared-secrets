@@ -163,7 +163,7 @@ async function encrypt_v00(message, password) {
     password = new TextEncoder("utf-8").encode(password);
 
     var version = hex2array("00");
-    var nonce   = hex2array("00000000"+(Math.floor(Date.now() / 1000).toString(16))+"0000000000000000");
+    var nonce   = hex2array(Math.floor(Date.now() / 1000).toString(16).padStart(16, "0")+"0000000000000000");
     var salt    = crypto.getRandomValues(new Uint8Array(32));
     var key     = await pbkdf2(password, salt);
 
